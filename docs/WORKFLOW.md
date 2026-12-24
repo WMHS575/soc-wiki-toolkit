@@ -47,3 +47,14 @@ check_delivery 必须检查页内链接、目录链接、引用和媒体；对�
 4. 发布链路需把 `site/wiki/media/**` 纳入 manifest、approved.zip、部署 order 与校验；只放草稿不接链路会被 check_delivery 报 missing media。
 
 poe2-cn 实测：4,565 张 PNG（技能 1,209 / 物品 3,196 / NPC 115 / 地图 45）；脚本见 `SOC-Wiki-草稿/poe2-cn/art-extract.mjs` / `dds_to_png.py` / `art-pages.mjs` 与 `SOC-Wiki-运维/section_release.py`。
+
+## 6. GitHub 上传标准（多人协作，2026-12-24 起）
+
+拆包成果统一上传到 GitHub 内容仓库 `WMHS575/soc-wiki`（私有）：`site/wiki/games/<game>/*.md` + `site/wiki/media/<game>/...` + `configs/**`；工具包本身在 `WMHS575/soc-wiki-toolkit`（源码 + Release 完整 zip）。完整标准见 soc-wiki 仓库的 `CONTRIBUTING.md`，要点：
+
+1. **不走 main**：从 `main` 开分支（`add/<game>-<module>` / `fix/<slug>` / `asset/<game>-<category>` / `regen/<date>-<module>`）→ 提交 → 开 PR → 审阅合并；合并后服务端每 10 分钟自动 `pull → verify → prepare → deploy → verify`（校验不过不上线）。
+2. **只动自己的范围**：一个 PR 只做一件事（一个模块/一批补页/一批素材）；不要顺手改别人的页面，不要全量重跑生成器覆盖他人页面。
+3. **命名**：页面文件名 `^[a-z0-9][a-z0-9_-]*\.md$`（小写 ASCII+连字符）；frontmatter 必填 `title/page_type/nav_group/order/status`（`status` 用 `node status_finalize.mjs` 生成，不手写）；新页面必须挂进 `configs/wiki/directory_layouts/<game>.yaml`（显式 `- page:` 或 `include_group` 覆盖其 `nav_group`）。
+4. **引用与素材**：`{{cite:key}}` 的 key 先在 `configs/wiki/references/<game>.yaml` 注册；媒体放 `site/wiki/media/<game>/<category>/`、PNG 小写命名、页面用 `/wiki-files/media/<game>/...` 引用（`alt`+`loading="lazy"`），媒体走 Git LFS。
+5. **新游戏/新模块**：新建独立 `<game>` slug（`site/wiki/games/<new>/` + 4 个配置 + `site/wiki/media/<new>/`），不要往 `poe2-cn` 里混。
+6. **提交前必过**：`node status_finalize.mjs`（或 `--check`）+ `"<KIT>/runtime/python/python.exe" verify_draft.py "<KIT>"` 退出码 0；PR 上还会跑轻量 CI（`tools/ci_check.py`：命名/frontmatter/目录挂载/链接/引用/媒体/占位符）。不要提交 `work/`、`_backup/`、`node_modules/`、`__pycache__/`。
