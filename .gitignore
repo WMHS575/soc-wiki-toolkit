@@ -1,0 +1,24 @@
+# 大体积运行时 / 工具——不随 git 走，用 GitHub Release 的完整 zip 分发
+runtime/
+tools/
+# 本机运行产物与备份
+work/
+output/
+__pycache__/
+*.pyc
+# 当前站点内容 / 数据 / 面向具体游戏的配置（在 soc-wiki 仓库维护）
+site/wiki/games/*
+!site/wiki/games/.gitkeep
+site/wiki/media/*
+!site/wiki/media/.gitkeep
+site/wiki/frontstage_game_payloads/*
+!site/wiki/frontstage_game_payloads/.gitkeep
+site/wiki/manifest.json
+site/wiki/frontstage_catalog.json
+site/wiki/frontstage_search_index.json
+configs/games/*.yaml
+configs/wiki/directory_layouts/*.yaml
+configs/wiki/references/*.yaml
+# zip 分发用完整性清单（随 Release 重新生成）
+MANIFEST.json
+SHA256SUMS.txt

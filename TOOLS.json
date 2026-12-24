@@ -1,0 +1,94 @@
+{
+  "platform": "Windows x64",
+  "tools": [
+    {
+      "name": "Python",
+      "path": "runtime/python/python.exe",
+      "version": "3.12.16",
+      "source": "https://www.python.org/",
+      "included": true,
+      "sha256": "a42c03b13e72f6ff438fe6543f2b2063e031ab1cb5dc97b114fccfb5b25a3e16"
+    },
+    {
+      "name": ".NET Runtime",
+      "path": "runtime/dotnet/dotnet.exe",
+      "version": "8.0.34",
+      "source": "https://dotnet.microsoft.com/download",
+      "included": true,
+      "sha256": "d20cc5cd62faf6a593a19149cb7b6ecd7d3ce7b06c19e6682767eb09e83ff6a2"
+    },
+    {
+      "name": ".NET WindowsDesktop Runtime",
+      "path": "runtime/dotnet/shared/Microsoft.WindowsDesktop.App/8.0.34/PresentationFramework.dll",
+      "version": "8.0.34",
+      "source": "https://dotnet.microsoft.com/download",
+      "included": true,
+      "sha256": "907944bee4f575660df96c534eeb727faf2ec371a82240760100f943eee122cf"
+    },
+    {
+      "name": "Ue4Export",
+      "path": "tools/Ue4Export/Ue4Export.dll",
+      "version": "4.2.1.0",
+      "source": "https://github.com/CrystalFerrai/Ue4Export",
+      "note": "local compiled snapshot, not a newest-version claim",
+      "included": true,
+      "sha256": "73d25b880faa530823a752e39f8501b8afe3a23f084d0c067d57ff09242a39a2"
+    },
+    {
+      "name": "repak",
+      "path": "tools/repak/repak.exe",
+      "version": "0.2.3 (verify doctor output)",
+      "source": "https://github.com/trumank/repak",
+      "included": true,
+      "sha256": "fcd538e5994b9bb833622d425ae346f4e0692f02d4b0025114a559f9b6286022"
+    },
+    {
+      "name": "ILSpyCmd",
+      "path": "tools/ilspy/ilspycmd.dll",
+      "source": "https://github.com/icsharpcode/ILSpy",
+      "included": true,
+      "sha256": "58ef1a86bea09f2e5a114720b607dd0bdaaf91cfe498c6b7a3412bd960d0f57d"
+    },
+    {
+      "name": "FModel",
+      "path": "tools/FModel/FModel.exe",
+      "source": "https://github.com/4sval/FModel",
+      "note": "local tool snapshot; no saved user settings",
+      "included": true,
+      "sha256": "7a5cdeae8f60b4c4223444031a7bfa7db78d4af824364606744ab82983cbf0fe"
+    },
+    {
+      "name": "Cpp2IL",
+      "path": "tools/cpp2il/Cpp2IL.exe",
+      "version": "2022.1.0-pre-release.21",
+      "source": "https://github.com/SamboyCoding/Cpp2IL",
+      "included": true,
+      "sha256": "663fb432433b4371fd1ee0ebc321a8fff2a9aac5ac4230c843f9e03ddee4e04c"
+    },
+    {
+      "name": "UE Viewer",
+      "path": "tools/umodel/umodel.exe",
+      "source": "https://www.gildor.org/en/projects/umodel",
+      "included": true,
+      "sha256": "13502e5a4d8f6b5f32252afebd6360f7302ccfaccf6b8dda65beff0be2d364a0"
+    }
+  ],
+  "optional_not_bundled": [
+    "Blender",
+    "io_scene_psk_psa",
+    "FFmpeg",
+    "JDK",
+    "native Oodle libraries",
+    "game-specific usmap/AES keys"
+  ],
+  "omitted_history": [
+    "game entries",
+    "extracted assets",
+    "game configs",
+    "game mappings",
+    "reference data",
+    "secrets",
+    "share links",
+    "sessions"
+  ]
+}

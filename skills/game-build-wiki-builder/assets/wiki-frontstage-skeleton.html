@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Game Wiki</title>
+    <link rel="stylesheet" href="./wiki-frontstage-baseline.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true">W</div>
+            <div class="brand-copy">
+              <p class="brand-kicker">Game Wiki</p>
+              <p class="brand-subtitle">Shared Reader Surface</p>
+            </div>
+          </div>
+          <p class="eyebrow">Shared Wiki Space</p>
+          <h1>Wiki Home</h1>
+          <p class="hero-text">
+            Place the site summary, current game coverage, and reader entry points here.
+          </p>
+          <div class="hero-links">
+            <a class="hero-link" href="/wiki">Wiki Home</a>
+            <a class="hero-link" href="/reports">Reports</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <label class="search-field">
+            <span>Quick Wiki Search</span>
+            <div class="search-box">
+              <input id="searchInput" type="search" placeholder="Search a game, system, or entry" />
+              <button id="searchButton" type="button">Search</button>
+            </div>
+          </label>
+          <p id="searchScopeHint" class="hero-text compact">
+            Use this area for whole-wiki search by default, or narrow the scope inside one game.
+          </p>
+        </div>
+      </header>
+
+      <main>
+        <section id="searchView" class="view" hidden>
+          <section class="panel search-page-panel">
+            <div class="search-page-header">
+              <div>
+                <p class="eyebrow">Search Results</p>
+                <h2 id="searchPageTitle">Search Results</h2>
+                <p id="searchContext" class="section-meta">
+                  Show the active query scope and result count here.
+                </p>
+              </div>
+              <div class="search-page-actions">
+                <button id="searchBackButton" class="hero-link button-like" type="button">Back</button>
+                <a id="searchUpLink" class="hero-link" href="/wiki">Up One Level</a>
+              </div>
+            </div>
+            <div id="searchResults" class="stack-list search-result-list"></div>
+          </section>
+        </section>
+
+        <section id="homeView" class="view">
+          <div class="layout">
+            <section class="main-column">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Tracked Games</p>
+                    <h2>Game Directory</h2>
+                  </div>
+                  <p id="gamesMeta" class="section-meta">Show game count and category count here.</p>
+                </div>
+                <div id="gameCards" class="game-grid"></div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Current Showcase</p>
+                    <h2>Featured Game</h2>
+                  </div>
+                </div>
+                <div id="featuredShowcase" class="stack-list"></div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Latest Report</p>
+                    <h2>Latest Analysis</h2>
+                  </div>
+                </div>
+                <div id="latestReport" class="stack-list report-feature"></div>
+              </section>
+            </section>
+
+            <aside class="side-column">
+              <section class="panel">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">Upcoming Watchlist</p>
+                    <h2>Upcoming Games</h2>
+                  </div>
+                </div>
+                <div id="upcomingList" class="stack-list"></div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">Recent Updates</p>
+                    <h2>Recent Updates</h2>
+                  </div>
+                </div>
+                <div id="recentUpdates" class="timeline compact-timeline"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="detailView" class="view" hidden>
+          <div class="detail-hero panel">
+            <div class="detail-breadcrumb">
+              <a href="/wiki">Wiki Home</a>
+              <span>/</span>
+              <span id="detailBreadcrumbLabel">Game Detail</span>
+            </div>
+            <div class="detail-hero-grid">
+              <div>
+                <p class="eyebrow">Game Entry</p>
+                <h2 id="detailTitle">Game Detail Page</h2>
+                <p id="detailLead" class="hero-text compact">
+                  Place the short game lead, version identity, and high-level context here.
+                </p>
+                <div id="detailChips" class="badge-row top-gap"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-page-layout">
+            <aside class="detail-side-column">
+              <section class="panel wiki-article-nav">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">Catalog</p>
+                    <h2>Directory</h2>
+                  </div>
+                </div>
+                <div id="detailDirectory"></div>
+              </section>
+            </aside>
+
+            <section class="detail-main-column">
+              <article class="panel wiki-article-content">
+                <div class="article-title-row">
+                  <div>
+                    <p class="eyebrow">Article</p>
+                    <h2 id="pageTitle">Article Title</h2>
+                  </div>
+                  <div id="pageBadges" class="article-badges"></div>
+                </div>
+                <div id="pageMeta" class="article-meta top-gap"></div>
+                <div id="pageContent" class="markdown-body top-gap">
+                  <p>
+                    Place the article body here. The reading pane should stay dominant, while
+                    controls and metadata remain secondary.
+                  </p>
+                  <div class="wiki-table-wrap">
+                    <table class="wiki-table--content-weighted">
+                      <thead>
+                        <tr>
+                          <th class="wiki-table-cell--name">Field</th>
+                          <th class="wiki-table-cell--long">Content</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="wiki-table-cell--name">Example</td>
+                          <td class="wiki-table-cell--long">
+                            Use compact reference tables for exact values, obtain paths, usage
+                            conditions, or progression notes.
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </article>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
